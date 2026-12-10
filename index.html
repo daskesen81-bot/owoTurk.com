@@ -8,10 +8,10 @@
     :root {
       --red: #ef4444;
       --red-dark: #b91c1c;
-      --red-soft: rgba(239, 68, 68, 0.16);
-      --bg: #08090d;
-      --card: rgba(18, 17, 25, 0.88);
-      --border: rgba(255, 255, 255, 0.08);
+      --red-glow: rgba(239, 68, 68, 0.38);
+      --bg: #08090e;
+      --panel: rgba(16, 18, 26, 0.88);
+      --border: rgba(239, 68, 68, 0.3);
       --text: #f9fafb;
       --muted: #9ca3af;
     }
@@ -24,430 +24,850 @@
       background: var(--bg);
       color: var(--text);
       overflow-x: hidden;
+      position: relative;
     }
 
-    #starCanvas {
+    /* Canlı videolu arxa plan (Canvas + ixtiyari bg.mp4) */
+    .video-stage {
       position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      background: #07080d;
+    }
+
+    .bg-video {
+      position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 0;
+      object-fit: cover;
+      opacity: 0.55;
       pointer-events: none;
     }
 
-    .wrap {
-      position: relative;
-      z-index: 2;
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 64px 20px 90px;
-    }
-
-    /* Hero */
-    .hero {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 32px;
-      margin-bottom: 68px;
-      flex-wrap: wrap;
-    }
-
-    .hero-left { max-width: 540px; }
-
-    .hero h1 {
-      font-size: 54px;
-      font-weight: 900;
-      color: var(--red);
-      letter-spacing: -1px;
-      margin-bottom: 14px;
-    }
-
-    .hero p {
-      color: #d1d5db;
-      font-size: 16px;
-      line-height: 1.65;
-      margin-bottom: 24px;
-    }
-
-    .btn-row { display: flex; gap: 12px; flex-wrap: wrap; }
-
-    .btn-red {
-      text-decoration: none;
-      background: var(--red);
-      color: #fff;
-      border: none;
-      padding: 12px 20px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 0 24px rgba(239, 68, 68, 0.45);
-      transition: 0.16s ease;
-    }
-
-    .btn-red:hover { transform: translateY(-1px); background: #dc2626; }
-
-    .btn-dark {
-      text-decoration: none;
-      background: rgba(255, 255, 255, 0.05);
-      color: #e5e7eb;
-      border: 1px solid var(--border);
-      padding: 12px 20px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.16s ease;
-    }
-
-    .btn-dark:hover { border-color: rgba(239, 68, 68, 0.5); color: #fff; }
-
-    /* Sağdakı qırmızı ay/hilal simvolu */
-    .crescent {
-      width: 210px;
-      height: 210px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #f87171, var(--red), var(--red-dark));
-      box-shadow: 0 0 60px rgba(239, 68, 68, 0.35);
-      position: relative;
-      flex-shrink: 0;
-    }
-
-    .crescent::after {
-      content: "";
+    #motionCanvas {
       position: absolute;
-      width: 170px;
-      height: 170px;
-      border-radius: 50%;
-      background: var(--bg);
-      top: -10px;
-      left: -14px;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
     }
 
-    .section-title {
-      font-size: 24px;
-      font-weight: 800;
-      margin-bottom: 18px;
-      color: #fff;
+    .video-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, transparent 25%, rgba(6, 7, 11, 0.72) 100%);
+      pointer-events: none;
     }
 
-    /* Komut sətirləri (+ ilə açılan) */
-    .cmd-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
-      gap: 12px;
-      margin-bottom: 64px;
-    }
-
-    .cmd-row {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 15px 18px;
-      cursor: pointer;
-      transition: 0.16s ease;
-    }
-
-    .cmd-row:hover { border-color: rgba(239, 68, 68, 0.45); }
-
-    .cmd-top {
+    /* Üst bar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(9, 11, 17, 0.82);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 12px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      font-weight: 900;
+      font-size: 19px;
+      letter-spacing: 0.5px;
+      color: #fff;
+    }
+
+    .brand span { color: var(--red); }
+
+    .header-right {
+      display: flex;
+      align-items: center;
       gap: 10px;
     }
 
-    .cmd-name { font-weight: 700; font-size: 15px; color: #fff; }
-
-    .cmd-pill {
-      font-size: 11px;
+    .quick-server-btn {
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 13px;
       font-weight: 700;
-      color: #fca5a5;
-      background: var(--red-soft);
-      border: 1px solid rgba(239, 68, 68, 0.35);
-      padding: 2px 8px;
-      border-radius: 6px;
-      margin-left: 8px;
+      box-shadow: 0 0 16px var(--red-glow);
+      transition: 0.16s ease;
     }
 
-    .plus {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.06);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      color: #d1d5db;
-      flex-shrink: 0;
-    }
+    .quick-server-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
 
-    .cmd-body {
-      display: none;
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
-      color: var(--muted);
-      font-size: 13.5px;
-      line-height: 1.55;
-    }
-
-    .cmd-row.open .cmd-body { display: block; }
-    .cmd-row.open .plus { background: var(--red); color: #fff; }
-
-    /* Yetkililər */
-    .staff-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
-      margin-bottom: 64px;
-    }
-
-    .staff-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
+    /* Sağ divardan çıxan qalın çubuq + üst-üstə düzülən menyu */
+    .wall-dock {
+      position: fixed;
+      top: 50%;
+      right: 0;
+      transform: translateY(-50%);
+      z-index: 40;
       display: flex;
       align-items: center;
-      gap: 14px;
     }
 
-    .avatar {
-      width: 52px;
-      height: 52px;
+    .thick-bar {
+      width: 18px;
+      height: 156px;
+      border-radius: 12px 0 0 12px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-right: none;
+      background: linear-gradient(180deg, #f87171, var(--red) 45%, var(--red-dark));
+      box-shadow: -6px 0 26px rgba(239, 68, 68, 0.55), inset 2px 0 6px rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+      position: relative;
+      transition: width 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .thick-bar:hover {
+      width: 24px;
+      box-shadow: -8px 0 32px rgba(239, 68, 68, 0.8);
+    }
+
+    .thick-bar-label {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      color: #fff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .wall-drawer {
+      position: fixed;
+      top: 50%;
+      right: 18px;
+      transform: translate(135%, -50%);
+      width: 228px;
+      background: rgba(12, 14, 21, 0.95);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(239, 68, 68, 0.42);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: -14px 18px 46px rgba(0, 0, 0, 0.75), 0 0 28px rgba(239, 68, 68, 0.22);
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 39;
+    }
+
+    body.drawer-open .wall-drawer {
+      transform: translate(0, -50%);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-title {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #fca5a5;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(239, 68, 68, 0.25);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .drawer-close {
+      background: none;
+      border: none;
+      color: #fca5a5;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .stacked-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .stack-item, .stack-link {
+      text-decoration: none;
+      width: 100%;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.04);
+      color: #f3f4f6;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateX(34px) scale(0.96);
+      transition:
+        opacity 0.26s ease,
+        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        background 0.16s ease,
+        border-color 0.16s ease;
+    }
+
+    body.drawer-open .stack-item,
+    body.drawer-open .stack-link {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+
+    body.drawer-open .stacked-menu > *:nth-child(1) { transition-delay: 0.04s; }
+    body.drawer-open .stacked-menu > *:nth-child(2) { transition-delay: 0.08s; }
+    body.drawer-open .stacked-menu > *:nth-child(3) { transition-delay: 0.12s; }
+    body.drawer-open .stacked-menu > *:nth-child(4) { transition-delay: 0.16s; }
+    body.drawer-open .stacked-menu > *:nth-child(5) { transition-delay: 0.20s; }
+    body.drawer-open .stacked-menu > *:nth-child(6) { transition-delay: 0.24s; }
+    body.drawer-open .stacked-menu > *:nth-child(7) { transition-delay: 0.28s; }
+    body.drawer-open .stacked-menu > *:nth-child(8) { transition-delay: 0.32s; }
+
+    .stack-item:hover, .stack-link:hover {
+      border-color: var(--red);
+      background: rgba(239, 68, 68, 0.16);
+      color: #fff;
+    }
+
+    .stack-item.active {
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      border-color: var(--red);
+      color: #fff;
+      box-shadow: 0 0 16px var(--red-glow);
+    }
+
+    main {
+      position: relative;
+      z-index: 2;
+      max-width: 920px;
+      margin: 40px auto;
+      padding: 0 42px 60px 18px;
+    }
+
+    .card {
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 32px rgba(239, 68, 68, 0.14);
+      animation: fadeIn 0.28s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 { font-size: 28px; margin-bottom: 10px; }
+
+    p {
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 15px;
+      margin-bottom: 16px;
+    }
+
+    .grid-2, .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .box, .tap-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 13px;
+      padding: 16px;
+    }
+
+    .tap-box {
+      cursor: pointer;
+      transition: 0.18s ease;
+      position: relative;
+    }
+
+    .tap-box:hover {
+      border-color: var(--red);
+      background: rgba(239, 68, 68, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .tap-box.open {
+      border-color: var(--red);
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.22);
+    }
+
+    .tap-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.18);
+      border: 1px solid rgba(239, 68, 68, 0.38);
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .tap-detail {
+      display: none;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(239, 68, 68, 0.35);
+      color: #f3f4f6;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .tap-box.open .tap-detail { display: block; }
+
+    code {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fecaca;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+    }
+
+    .staff-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .staff-avatar {
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid var(--red);
-      background: var(--red-soft);
+      border: 2px solid rgba(239, 68, 68, 0.55);
+      background: rgba(239, 68, 68, 0.16);
       flex-shrink: 0;
     }
 
-    .staff-card h3 { font-size: 16px; margin-bottom: 3px; }
-    .staff-card p { font-size: 13px; color: var(--muted); }
+    .box h3, .tap-box h3 { font-size: 16px; margin-bottom: 6px; color: #fff; }
+    .role-sub { font-size: 12px; color: #fca5a5; font-weight: 600; }
 
-    /* Hediye Paketi 🎁 */
-    .gift-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 36px 24px;
-      text-align: center;
+    .box span, .tap-box .status-txt {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 12px;
+      color: #f87171;
+      font-weight: 700;
     }
 
-    .gift-trigger {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
+    .action-btn {
+      display: inline-block;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      color: #fff;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
       cursor: pointer;
-      transition: transform 0.2s ease;
+      box-shadow: 0 0 18px var(--red-glow);
+      transition: 0.15s ease;
     }
 
-    .gift-trigger:hover { transform: scale(1.04); }
+    .action-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
 
-    .gift-lid {
-      width: 170px;
-      height: 28px;
-      background: var(--red);
-      border-radius: 8px;
-      position: relative;
-      box-shadow: 0 0 25px rgba(239, 68, 68, 0.35);
-    }
-
-    .gift-lid::after {
-      content: "";
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 24px;
-      height: 100%;
-      background: #fee2e2;
-    }
-
-    .gift-base {
-      width: 156px;
-      height: 92px;
-      background: linear-gradient(180deg, #dc2626, #991b1b);
-      border-radius: 0 0 12px 12px;
-      position: relative;
-    }
-
-    .gift-base::after {
-      content: "";
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 24px;
-      height: 100%;
-      background: #fee2e2;
-    }
-
-    .gift-hint {
+    .invite-list {
       margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .invite-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+      border-radius: 10px;
+      padding: 10px 12px;
       font-size: 13px;
-      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
-    .gift-reward {
-      display: none;
-      margin-top: 22px;
-      padding: 18px;
-      border-radius: 12px;
-      background: rgba(239, 68, 68, 0.12);
-      border: 1px solid rgba(239, 68, 68, 0.4);
-      font-size: 14.5px;
-      line-height: 1.65;
-    }
+    .invite-item strong { color: #fca5a5; }
 
-    .gift-box.opened .gift-reward { display: block; }
+    .section { display: none; }
+    .section.active { display: block; }
   </style>
 </head>
 <body>
-  <canvas id="starCanvas"></canvas>
-
-  <div class="wrap">
-    <!-- Üst hissə -->
-    <section class="hero">
-      <div class="hero-left">
-        <h1>owoTurk</h1>
-        <p>
-          Servere gir, OwO kas, günlük aktiflik ve davet ödüllerini al, çekilişlere katıl. Prefix: <strong>t</strong>.
-        </p>
-        <div class="btn-row">
-          <a class="btn-red" href="https://discord.gg/zu24nqqhpp" target="_blank" rel="noopener">Sunucuya Gir</a>
-          <button class="btn-dark" onclick="openGift()">Giveaway / Hediye</button>
-        </div>
-      </div>
-      <div class="crescent"></div>
-    </section>
-
-    <!-- Komutlar -->
-    <h2 class="section-title">Bot & Sistemler</h2>
-    <div class="cmd-grid">
-      <div class="cmd-row" onclick="this.classList.toggle('open')">
-        <div class="cmd-top">
-          <div><span class="cmd-name">Ekonomi & OwO</span><span class="cmd-pill">t</span></div>
-          <div class="plus">+</div>
-        </div>
-        <div class="cmd-body">
-          t bakiye, t günlük, t av, t savaş, t maden. 3 saat aktiflik sağlayana <strong>700k owo</strong>.
-        </div>
-      </div>
-
-      <div class="cmd-row" onclick="this.classList.toggle('open')">
-        <div class="cmd-top">
-          <div><span class="cmd-name">Giveaway</span><span class="cmd-pill">50M</span></div>
-          <div class="plus">+</div>
-        </div>
-        <div class="cmd-body">
-          Merhaba sunucumuzda <strong>toplamda 50M owo çekiliş</strong> var. Girip katıl.
-        </div>
-      </div>
-
-      <div class="cmd-row" onclick="this.classList.toggle('open')">
-        <div class="cmd-top">
-          <div><span class="cmd-name">Davet Etkinliği</span><span class="cmd-pill">1-10 Inv</span></div>
-          <div class="plus">+</div>
-        </div>
-        <div class="cmd-body">
-          1 invite = <strong>200k owo</strong>, 10 invite'a kadar (2.000k owo).
-        </div>
-      </div>
-
-      <div class="cmd-row" onclick="this.classList.toggle('open')">
-        <div class="cmd-top">
-          <div><span class="cmd-name">Moderasyon & Bot</span><span class="cmd-pill">Aktif</span></div>
-          <div class="plus">+</div>
-        </div>
-        <div class="cmd-body">
-          Özel Node.js / discord.js botu, küfür koruması ve ses kanalı desteği. Durmadan gelişiyoruz.
-        </div>
-      </div>
-    </div>
-
-    <!-- Yetkililər -->
-    <h2 class="section-title">Yetkililer</h2>
-    <div class="staff-grid">
-      <div class="staff-card">
-        <img class="avatar" src="zven.png" alt="☆ Z V E N" onerror="this.style.display='none'" />
-        <div>
-          <h3>☆ Z V E N</h3>
-          <p>Owner • zven6666</p>
-        </div>
-      </div>
-
-      <div class="staff-card">
-        <img class="avatar" src="nohoe.png" alt="! N O H O E" onerror="this.style.display='none'" />
-        <div>
-          <h3>! N O H O E</h3>
-          <p>Founder • pisali</p>
-        </div>
-      </div>
-
-      <div class="staff-card">
-        <img class="avatar" src="selcuk.png" alt="☆ Selçuk" onerror="this.style.display='none'" />
-        <div>
-          <h3>☆ Selçuk</h3>
-          <p>Yetkili • selcuk01717</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Hediye Paketi 🎁 -->
-    <h2 class="section-title">Hediye Paketi 🎁</h2>
-    <div class="gift-box" id="giftBox">
-      <div class="gift-trigger" onclick="document.getElementById('giftBox').classList.toggle('opened')">
-        <div class="gift-lid"></div>
-        <div class="gift-base"></div>
-        <div class="gift-hint">Açmak için pakete dokun.</div>
-      </div>
-      <div class="gift-reward">
-        <strong>Toplamda 50M OwO Çekiliş</strong> + <strong>3 saat aktiflik: 700k owo</strong>.<br />
-        <a class="btn-red" style="margin-top:12px;" href="https://discord.gg/zu24nqqhpp" target="_blank" rel="noopener">Sunucuya Gir</a>
-      </div>
-    </div>
+  <!-- Canlı videolu fon (bg.mp4 varsa onu oynadır, yoxsa 60fps canlı qırmızı video səhnə axır) -->
+  <div class="video-stage">
+    <video class="bg-video" autoplay loop muted playsinline>
+      <source src="bg.mp4" type="video/mp4" />
+    </video>
+    <canvas id="motionCanvas"></canvas>
+    <div class="video-vignette"></div>
   </div>
 
+  <!-- Üst sətr -->
+  <header>
+    <div class="brand">owo<span>Turk</span></div>
+    <div class="header-right">
+      <button class="action-btn" style="padding: 8px 14px; font-size: 13px;" onclick="toggleDrawer()">Sağ Çubuğu Aç / Bağla</button>
+      <a class="quick-server-btn" href="https://discord.gg/zu24nqqhpp" target="_blank" rel="noopener">Sunucumuz</a>
+    </div>
+  </header>
+
+  <!-- Sağ divardan çıxan qalın çubuq və üst-üstə düzülən menyu -->
+  <div class="wall-dock">
+    <button class="thick-bar" id="wallHandle" title="Menyunu aç/bağla" onclick="toggleDrawer()">
+      <span class="thick-bar-label">MENÜ</span>
+    </button>
+  </div>
+
+  <aside class="wall-drawer" id="wallDrawer">
+    <div class="drawer-title">
+      <span>owoTurk Menü</span>
+      <button class="drawer-close" onclick="closeDrawer()">✕</button>
+    </div>
+    <div class="stacked-menu">
+      <a class="stack-link" href="https://discord.gg/zu24nqqhpp" target="_blank" rel="noopener">↗ Sunucumuz</a>
+      <button class="stack-item active" data-tab="owo">OwO</button>
+      <button class="stack-item" data-tab="bot">Bot</button>
+      <button class="stack-item" data-tab="giveaway">Giveaway</button>
+      <button class="stack-item" data-tab="yetkililer">Yetkililer</button>
+      <button class="stack-item" data-tab="durum">Durum</button>
+      <button class="stack-item" data-tab="davet">Davet</button>
+      <button class="stack-item" data-tab="etkinlik">Etkinlik</button>
+    </div>
+  </aside>
+
+  <main>
+    <!-- OWO -->
+    <section id="owo" class="section active">
+      <div class="card">
+        <div class="tag">OWO KAZANÇ KANALLARI • TOPLAM 50M OWO</div>
+        <h1>Sunucuya Girip Kolay OwO Kazan</h1>
+        <p>
+          Sağdakı qalın çubuğa basaraq divarın içindən çıxan menyudan istədiyin bölməyə keçə bilərsən.
+          Hər kutuya tıklayarak (<strong>click</strong>) kazanma yollarını aç və şansını kaçırma.
+        </p>
+
+        <div class="grid-2">
+          <div class="tap-box" onclick="toggleTap(this)">
+            <div class="tap-badge">click • özel ödüller</div>
+            <h3>Özel Ödüller</h3>
+            <p>Günlük owo aktifliğine ek ve düzenli kazanç fırsatı.</p>
+            <div class="status-txt">Tıkla ve detayları aç ▶</div>
+            <div class="tap-detail">
+              Günlük owo oynayarak <strong>3 saat aktiflik sağlayana 700k owo</strong>.
+              Her gün aktif kalan ve sunucu etkinliklerine katılan üyeler ekstra bonuslarla bakiyesini büyütebilir.
+            </div>
+          </div>
+
+          <div class="tap-box" onclick="toggleTap(this)">
+            <div class="tap-badge">click • toplam 50m owo çekiliş</div>
+            <h3>Büyük Çekiliş (Toplam 50M)</h3>
+            <p>Toplamda 50M owo ödüllü çekilişte yerini al.</p>
+            <div class="status-txt">Tıkla ve detayları aç ▶</div>
+            <div class="tap-detail">
+              Merhaba sunucumuzda <strong>toplamda 50M owo çekiliş</strong> var.
+              Büyük bakiyeyi kapmak istiyorsan hemen sunucuya gir, çekiliş kanalında katılımını yap ve şansını dene.
+            </div>
+          </div>
+
+          <div class="tap-box" onclick="toggleTap(this)">
+            <div class="tap-badge">click • owo av ve savaş</div>
+            <h3>OwO Av ve Savaş</h3>
+            <p>Her gün av, savaş ve topluluk içi owo kapışmaları.</p>
+            <div class="status-txt">Tıkla ve detayları aç ▶</div>
+            <div class="tap-detail">
+              Sunucudaki owo kanallarında diğer üyelerle birlikte avlan, savaşlara katıl, seviye kas ve kazandığın owo miktarını artır.
+            </div>
+          </div>
+
+          <div class="tap-box" onclick="toggleTap(this)">
+            <div class="tap-badge">click • davet kazancı</div>
+            <h3>Davet Etkinliği</h3>
+            <p>Arkadaşlarını getir, 10 invite'a kadar kademeli ödül al.</p>
+            <div class="status-txt">Tıkla ve detayları aç ▶</div>
+            <div class="tap-detail">
+              1 invite = <strong>200k owo</strong>; her yeni davetle kazancın artar ve <strong>10 invite'a kadar</strong> yükselir.
+              Arkadaşlarını davet et, hem sunucuyu büyüt hem de kolay owo topla.
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+          <a class="action-btn" href="https://discord.gg/zu24nqqhpp" target="_blank" rel="noopener">Sunucumuz • Hemen Gir ve Kazan</a>
+          <button class="action-btn" onclick="openTab('giveaway')">Giveaway (Toplam 50M OwO)</button>
+          <button class="action-btn" onclick="openTab('bot')">Bot Komutları & Bilgi</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOT -->
+    <section id="bot" class="section">
+      <div class="card">
+        <div class="tag">OWOTURK BOT • ÖZEL YAZILIM</div>
+        <h1>owoTurk Özel Bot Merkezi</h1>
+        <p>
+          Sunucuya özel geliştirilen bot altyapısı; ekonomi oyunları, av/savaş mekanikleri, otomatik küfür moderasyonu ve ses kanalı desteğiyle çalışır.
+        </p>
+
+        <div class="grid-2">
+          <div class="tap-box open" onclick="toggleTap(this)">
+            <div class="tap-badge">click • yapımcı & altyapı</div>
+            <h3>Kim Oluşturdu & Altyapı</h3>
+            <p>owoTurk ekibi için özel geliştirilen Node.js / discord.js botu.</p>
+            <div class="status-txt">click (aç/kapa)</div>
+            <div class="tap-detail">
+              Bot, <strong>owoTurk</strong> sunucusu için özel olarak geliştirilmiştir (<strong>Node.js</strong> ve <strong>discord.js</strong> tabanlı).
+              Ön eki (prefix) <code>t</code> olarak ayarlanmıştır; sunucu içi ekonomi, eğlence ve düzen sistemlerini tek çatı altında toplar.
+            </div>
+          </div>
+
+          <div class="tap-box" onclick="toggleTap(this)">
+            <div class="tap-badge">click • ekonomi & mini-oyunlar</div>
+            <h3>Ekonomi & Mini-Oyun Komutları</h3>
+            <p>Bakiye kasma, şans oyunları ve günlük ödül komutları.</p>
+            <div class="status-txt">Tıkla ve komutları gör ▶</div>
+            <div class="tap-detail">
+              Temel komut mantığı <code>t</code> ön ekiyle çalışır:
+              <code>t bakiye / cüzdan</code>, <code>t günlük</code>, <code>t yazıtura</code>, <code>t maden</code>, <code>t yüksekdüşük</code> ve <code>t blackjack</code> gibi mini-oyunlarla owo/ekonomi heyecanı sunar.
+            </div>
+          </div>
+
+          <div class="tap-box" onclick="toggleTap(this)">
+            <div class="tap-badge">click • av & savaş sistemi</div>
+            <h3>Av, Savaş ve Etkinlik Komutları</h3>
+            <p>Avlanma, düello/savaş ve aktiflik ödül akışı.</p>
+            <div class="status-txt">Tıkla ve detayları gör ▶</div>
+            <div class="tap-detail">
+              <code>t av</code> ve <code>t savaş</code> tarzı komutlarla üyeler avlanabilir, eşya/puan toplayabilir ve sunucu etkinliklerinde yarışabilir.
+              Günlük 3 saat owo aktifliği ödülleri (<strong>700k owo</strong>) ve çekiliş süreçleri buradaki sistemle desteklenir.
+            </div>
+          </div>
+
+          <div class="tap-box" onclick="toggleTap(this)">
+            <div class="tap-badge">click • moderasyon & ses desteği</div>
+            <h3>Moderasyon ve Ses Kanalı Desteği</h3>
+            <p>Otomatik küfür filtresi, sohbet düzeni ve sesli oda uyumu.</p>
+            <div class="status-txt">Tıkla ve detayları gör ▶</div>
+            <div class="tap-detail">
+              Bot, sunucuda <strong>otomatik küfür moderasyonu</strong> yaparak sohbeti temiz tutar, yetkili ekibine yardımcı olur ve <strong>ses kanalı desteği</strong> ile sesli odalardaki etkileşimi güçlendirir.
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+          <a class="action-btn" href="https://discord.gg/zu24nqqhpp" target="_blank" rel="noopener">Botu Sunucuda Dene</a>
+          <button class="action-btn" onclick="openTab('owo')">OwO Kanallarına Dön</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GIVEAWAY -->
+    <section id="giveaway" class="section">
+      <div class="card">
+        <div class="tag">GIVEAWAY • TOPLAM 50M OWO</div>
+        <h1>owoTurk Giveaway Merkezi</h1>
+        <p>
+          Sunucuda <strong>toplamda 50M owo</strong> değerinde çekiliş aktif. Aşağıdaki <strong>click</strong> kutusuna
+          tıklayarak duyurunun tam halini aç ve sunucuya geçip çekilişe katıl.
+        </p>
+
+        <div class="tap-box open" onclick="toggleTap(this)">
+          <div class="tap-badge">click • toplam 50m owo çekiliş</div>
+          <h3>Toplamda 50M OwO Çekilişi</h3>
+          <p>Oku, sunucuya gir ve çekiliş fırsatını kaçırma.</p>
+          <div class="status-txt">click (aç/kapa)</div>
+          <div class="tap-detail">
+            <strong>Merhaba sunucumuzda toplamda 50M owo çekiliş var.</strong>
+            Sen de owo kasmak, bakiyeni hızlı yükseltmek ve aktif topluluğa katılmak istiyorsan
+            butona basıp hemen sunucuya gir, çekiliş kanalında yerini al ve kazananlar arasında olma şansı yakala.
+          </div>
+        </div>
+
+        <div style="margin-top: 18px;">
+          <a class="action-btn" href="https://discord.gg/zu24nqqhpp" target="_blank" rel="noopener">50M Çekilişe Katılmak İçin Sunucuya Gir</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- YETKILILER -->
+    <section id="yetkililer" class="section">
+      <div class="card">
+        <div class="tag">YETKİLİLER</div>
+        <h1>Sunucu Kadrosu</h1>
+        <p>Sunucu düzeni, çekilişler ve owo etkinlikleriyle ilgilenen yönetim ekibi.</p>
+        <div class="grid-3">
+          <div class="box">
+            <div class="staff-head">
+              <img class="staff-avatar" src="zven.png" alt="☆ Z V E N" onerror="this.style.display='none'" />
+              <div>
+                <h3>☆ Z V E N</h3>
+                <div class="role-sub">Owner • zven6666</div>
+              </div>
+            </div>
+            <p>Sunucu sahibi ve ana yönetim.</p>
+            <span>Owner</span>
+          </div>
+
+          <div class="box">
+            <div class="staff-head">
+              <img class="staff-avatar" src="nohoe.png" alt="! N O H O E" onerror="this.style.display='none'" />
+              <div>
+                <h3>! N O H O E</h3>
+                <div class="role-sub">Founder • pisali</div>
+              </div>
+            </div>
+            <p>Kurucu ve sistem geliştirme.</p>
+            <span>Founder</span>
+          </div>
+
+          <div class="box">
+            <div class="staff-head">
+              <img class="staff-avatar" src="selcuk.png" alt="☆ Selçuk" onerror="this.style.display='none'" />
+              <div>
+                <h3>☆ Selçuk</h3>
+                <div class="role-sub">Yetkili • selcuk01717</div>
+              </div>
+            </div>
+            <p>Sunucu denetimi ve moderasyon.</p>
+            <span>Yetkili</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DURUM -->
+    <section id="durum" class="section">
+      <div class="card">
+        <div class="tag">DURUM</div>
+        <h1>Sunucu Durumu</h1>
+        <p>Kutulara tıklayarak güncel durum ve ödül detaylarına göz atabilirsin.</p>
+        <div class="grid-2">
+          <div class="tap-box" onclick="toggleTap(this)">
+            <div class="tap-badge">click • durum</div>
+            <h3>Durmadan Gelişiyoruz</h3>
+            <p>Sunucu her gün büyüyor, owo ve bot sistemleri yenileniyor.</p>
+            <div class="status-txt">● Durmadan Gelişiyoruz</div>
+            <div class="tap-detail">
+              Durmadan gelişiyoruz — yeni owo etkinlikleri, toplamda 50M owo çekiliş kampanyaları, davet ödülleri,
+              özel bot güncellemeleri ve aktif sohbet/ses kanallarıyla sunucu sürekli gelişiyor.
+            </div>
+          </div>
+
+          <div class="tap-box" onclick="toggleTap(this)">
+            <div class="tap-badge">click • aktiflik</div>
+            <h3>3 Saat Aktiflik Ödülü</h3>
+            <p>Günlük owo aktifliğine özel ödül.</p>
+            <div class="status-txt">700k owo</div>
+            <div class="tap-detail">
+              Günlük owo oynayarak <strong>3 saat aktiflik sağlayana 700k owo</strong> verilir.
+              Hem eğlen, hem vakit geçir, hem de düzenli owo kazan.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAVET -->
+    <section id="davet" class="section">
+      <div class="card">
+        <div class="tag">DAVET ETKİNLİĞİ</div>
+        <h1>Davet Et, 10 Invite'a Kadar Kazan</h1>
+        <p>
+          1 invite = <strong>200k owo</strong>. Arkadaşlarını sunucuya çağır, <strong>10 invite'a kadar</strong> her davetle
+          kazancını artır ve ekstra owo bakiyesi topla.
+        </p>
+
+        <div class="invite-list">
+          <div class="invite-item"><span>1 Invite</span><strong>200k</strong></div>
+          <div class="invite-item"><span>2 Invite</span><strong>400k</strong></div>
+          <div class="invite-item"><span>3 Invite</span><strong>600k</strong></div>
+          <div class="invite-item"><span>4 Invite</span><strong>800k</strong></div>
+          <div class="invite-item"><span>5 Invite</span><strong>1.000k</strong></div>
+          <div class="invite-item"><span>6 Invite</span><strong>1.200k</strong></div>
+          <div class="invite-item"><span>7 Invite</span><strong>1.400k</strong></div>
+          <div class="invite-item"><span>8 Invite</span><strong>1.600k</strong></div>
+          <div class="invite-item"><span>9 Invite</span><strong>1.800k</strong></div>
+          <div class="invite-item"><span>10 Invite</span><strong>2.000k</strong></div>
+        </div>
+
+        <div style="margin-top: 18px;">
+          <a class="action-btn" href="https://discord.gg/zu24nqqhpp" target="_blank" rel="noopener">Davet Linki: discord.gg/zu24nqqhpp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ETKINLIK -->
+    <section id="etkinlik" class="section">
+      <div class="card">
+        <div class="tag">ETKİNLİKLER</div>
+        <h1>OwO ve Topluluk Etkinlikleri</h1>
+        <p>Her kutuya basarak etkinlik şartlarını gör ve sunucuda katıl.</p>
+        <div class="grid-2">
+          <div class="tap-box" onclick="toggleTap(this)">
+            <div class="tap-badge">click • etkinlik</div>
+            <h3>Günlük 3 Saat OwO Maratonu</h3>
+            <p>Günlük owo aktifliği için hazır ödül.</p>
+            <div class="status-txt">700k owo</div>
+            <div class="tap-detail">
+              Günlük owo oynayarak <strong>3 saat aktiflik sağlayana 700k owo</strong>.
+              Aktifliğini tamamla, ödülünü al ve bakiyeni büyüt.
+            </div>
+          </div>
+
+          <div class="tap-box" onclick="toggleTap(this)">
+            <div class="tap-badge">click • toplam 50m çekiliş</div>
+            <h3>Toplamda 50M OwO Çekilişi</h3>
+            <p>Sunucuya girip katılabileceğin büyük çekiliş.</p>
+            <div class="status-txt">Toplam 50M OwO</div>
+            <div class="tap-detail">
+              Merhaba sunucumuzda <strong>toplamda 50M owo çekiliş</strong> var.
+              Sunucuya girip owo kazanma şansını kaçırma — arkadaşlarınla birlikte katıl ve şansını artır.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
   <script>
-    function openGift() {
-      const box = document.getElementById('giftBox');
-      box.classList.add('opened');
-      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const buttons = document.querySelectorAll('.stack-item');
+    const sections = document.querySelectorAll('.section');
+
+    function toggleDrawer() {
+      document.body.classList.toggle('drawer-open');
     }
 
-    const c = document.getElementById('starCanvas');
-    const ctx = c.getContext('2d');
-    let w, h, stars = [];
+    function closeDrawer() {
+      document.body.classList.remove('drawer-open');
+    }
 
-    function resize() {
-      w = c.width = window.innerWidth;
-      h = c.height = window.innerHeight;
-      stars = Array.from({ length: 70 }, () => ({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        r: Math.random() * 1.6 + 0.5,
-        vy: Math.random() * 0.25 + 0.08,
-        a: Math.random() * 0.6 + 0.2
+    function openTab(tabId) {
+      buttons.forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabId));
+      sections.forEach(sec => sec.classList.toggle('active', sec.id === tabId));
+      closeDrawer();
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => openTab(btn.dataset.tab));
+    });
+
+    function toggleTap(el) {
+      el.classList.toggle('open');
+    }
+
+    /* Canlı video səhnəsi (60fps axıcı qırmızı hissəciklər və işıq izləri) */
+    const canvas = document.getElementById('motionCanvas');
+    const ctx = canvas.getContext('2d');
+    let width, height, particles = [], tick = 0;
+
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      const count = Math.min(95, Math.floor((width * height) / 16000));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.75,
+        vy: -0.25 - Math.random() * 0.65,
+        r: 1.2 + Math.random() * 2.4,
+        alpha: 0.25 + Math.random() * 0.6
       }));
     }
 
-    function draw() {
-      ctx.clearRect(0, 0, w, h);
-      for (const s of stars) {
-        s.y -= s.vy;
-        if (s.y < 0) { s.y = h; s.x = Math.random() * w; }
+    function renderVideoMotion() {
+      tick += 0.008;
+      ctx.clearRect(0, 0, width, height);
+
+      // Axan qırmızı enerji dalğası
+      const grad = ctx.createRadialGradient(
+        width * (0.5 + Math.sin(tick) * 0.18),
+        height * (0.45 + Math.cos(tick * 0.8) * 0.14),
+        40,
+        width * 0.5,
+        height * 0.5,
+        Math.max(width, height) * 0.7
+      );
+      grad.addColorStop(0, 'rgba(239, 68, 68, 0.20)');
+      grad.addColorStop(0.55, 'rgba(185, 28, 28, 0.07)');
+      grad.addColorStop(1, 'rgba(8, 9, 14, 0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, width, height);
+
+      // Hərəkətli hissəciklər və əlaqə xətləri
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx + Math.sin(tick + i) * 0.18;
+        p.y += p.vy;
+
+        if (p.y < -10) { p.y = height + 10; p.x = Math.random() * width; }
+        if (p.x < -10) p.x = width + 10;
+        if (p.x > width + 10) p.x = -10;
+
         ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(248, 113, 113, ${s.a})`;
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(248, 113, 113, ${p.alpha})`;
         ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j];
+          const dx = p.x - q.x;
+          const dy = p.y - q.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 105) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = `rgba(239, 68, 68, ${(1 - dist / 105) * 0.18})`;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+        }
       }
-      requestAnimationFrame(draw);
+
+      requestAnimationFrame(renderVideoMotion);
     }
 
-    window.addEventListener('resize', resize);
-    resize();
-    draw();
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    renderVideoMotion();
   </script>
 </body>
 </html>
