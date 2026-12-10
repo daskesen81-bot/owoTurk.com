@@ -10,8 +10,8 @@
       --red-dark: #b91c1c;
       --red-glow: rgba(239, 68, 68, 0.38);
       --bg: #08090e;
-      --panel: rgba(16, 18, 26, 0.9);
-      --border: rgba(239, 68, 68, 0.28);
+      --panel: rgba(16, 18, 26, 0.88);
+      --border: rgba(239, 68, 68, 0.3);
       --text: #f9fafb;
       --muted: #9ca3af;
     }
@@ -27,16 +27,13 @@
       position: relative;
     }
 
-    /* 22 dəqiqəlik (1320s) axıcı arxa plan + ixtiyari bg.mp4 video fon */
-    .long-bg {
+    /* Canlı videolu arxa plan (Canvas + ixtiyari bg.mp4) */
+    .video-stage {
       position: fixed;
       inset: 0;
       z-index: 0;
       overflow: hidden;
-      background:
-        radial-gradient(circle at 18% 22%, rgba(239, 68, 68, 0.22), transparent 44%),
-        radial-gradient(circle at 82% 76%, rgba(185, 28, 28, 0.22), transparent 46%),
-        var(--bg);
+      background: #07080d;
     }
 
     .bg-video {
@@ -45,60 +42,24 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      opacity: 0.45;
+      opacity: 0.55;
       pointer-events: none;
     }
 
-    .bg-22m-layer1 {
+    #motionCanvas {
       position: absolute;
-      inset: -240px;
-      background-image:
-        linear-gradient(to right, rgba(239, 68, 68, 0.07) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(239, 68, 68, 0.07) 1px, transparent 1px);
-      background-size: 48px 48px;
-      animation: cycle22mGrid 1320s linear infinite;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      pointer-events: none;
     }
 
-    .bg-22m-layer2 {
+    .video-vignette {
       position: absolute;
-      inset: -30%;
-      background:
-        radial-gradient(circle at 15% 20%, rgba(239, 68, 68, 0.20), transparent 36%),
-        radial-gradient(circle at 85% 35%, rgba(153, 27, 27, 0.18), transparent 40%),
-        radial-gradient(circle at 50% 85%, rgba(239, 68, 68, 0.16), transparent 42%);
-      animation: cycle22mGlow 1320s ease-in-out infinite;
-    }
-
-    .bg-22m-beam {
-      position: absolute;
-      left: -25%;
-      width: 150%;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, rgba(239, 68, 68, 0.45), transparent);
-      box-shadow: 0 0 18px rgba(239, 68, 68, 0.35);
-      animation: cycle22mBeam 1320s linear infinite;
-    }
-
-    @keyframes cycle22mGrid {
-      0% { transform: translate(0px, 0px) rotate(0deg); }
-      50% { transform: translate(96px, 96px) rotate(0.4deg); }
-      100% { transform: translate(0px, 0px) rotate(0deg); }
-    }
-
-    @keyframes cycle22mGlow {
-      0% { transform: translate(0%, 0%) scale(1); }
-      25% { transform: translate(4%, -3%) scale(1.05); }
-      50% { transform: translate(-3%, 4%) scale(1.08); }
-      75% { transform: translate(-4%, -2%) scale(1.03); }
-      100% { transform: translate(0%, 0%) scale(1); }
-    }
-
-    @keyframes cycle22mBeam {
-      0% { top: 8%; opacity: 0.15; }
-      25% { top: 34%; opacity: 0.55; }
-      50% { top: 62%; opacity: 0.35; }
-      75% { top: 86%; opacity: 0.6; }
-      100% { top: 8%; opacity: 0.15; }
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, transparent 25%, rgba(6, 7, 11, 0.72) 100%);
+      pointer-events: none;
     }
 
     /* Üst bar */
@@ -107,7 +68,7 @@
       top: 0;
       z-index: 20;
       backdrop-filter: blur(12px);
-      background: rgba(9, 11, 17, 0.84);
+      background: rgba(9, 11, 17, 0.82);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
       padding: 12px 20px;
       display: flex;
@@ -301,6 +262,7 @@
 
     .card {
       background: var(--panel);
+      backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 28px;
@@ -470,14 +432,13 @@
   </style>
 </head>
 <body>
-  <!-- 22 dəqiqəlik arxa plan -->
-  <div class="long-bg">
+  <!-- Canlı videolu fon (bg.mp4 varsa onu oynadır, yoxsa 60fps canlı qırmızı video səhnə axır) -->
+  <div class="video-stage">
     <video class="bg-video" autoplay loop muted playsinline>
       <source src="bg.mp4" type="video/mp4" />
     </video>
-    <div class="bg-22m-layer2"></div>
-    <div class="bg-22m-layer1"></div>
-    <div class="bg-22m-beam"></div>
+    <canvas id="motionCanvas"></canvas>
+    <div class="video-vignette"></div>
   </div>
 
   <!-- Üst sətr -->
@@ -831,6 +792,82 @@
     function toggleTap(el) {
       el.classList.toggle('open');
     }
+
+    /* Canlı video səhnəsi (60fps axıcı qırmızı hissəciklər və işıq izləri) */
+    const canvas = document.getElementById('motionCanvas');
+    const ctx = canvas.getContext('2d');
+    let width, height, particles = [], tick = 0;
+
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      const count = Math.min(95, Math.floor((width * height) / 16000));
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.75,
+        vy: -0.25 - Math.random() * 0.65,
+        r: 1.2 + Math.random() * 2.4,
+        alpha: 0.25 + Math.random() * 0.6
+      }));
+    }
+
+    function renderVideoMotion() {
+      tick += 0.008;
+      ctx.clearRect(0, 0, width, height);
+
+      // Axan qırmızı enerji dalğası
+      const grad = ctx.createRadialGradient(
+        width * (0.5 + Math.sin(tick) * 0.18),
+        height * (0.45 + Math.cos(tick * 0.8) * 0.14),
+        40,
+        width * 0.5,
+        height * 0.5,
+        Math.max(width, height) * 0.7
+      );
+      grad.addColorStop(0, 'rgba(239, 68, 68, 0.20)');
+      grad.addColorStop(0.55, 'rgba(185, 28, 28, 0.07)');
+      grad.addColorStop(1, 'rgba(8, 9, 14, 0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, width, height);
+
+      // Hərəkətli hissəciklər və əlaqə xətləri
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx + Math.sin(tick + i) * 0.18;
+        p.y += p.vy;
+
+        if (p.y < -10) { p.y = height + 10; p.x = Math.random() * width; }
+        if (p.x < -10) p.x = width + 10;
+        if (p.x > width + 10) p.x = -10;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(248, 113, 113, ${p.alpha})`;
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j];
+          const dx = p.x - q.x;
+          const dy = p.y - q.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 105) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = `rgba(239, 68, 68, ${(1 - dist / 105) * 0.18})`;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+        }
+      }
+
+      requestAnimationFrame(renderVideoMotion);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+    renderVideoMotion();
   </script>
 </body>
 </html>
