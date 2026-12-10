@@ -125,7 +125,7 @@
     main {
       position: relative;
       z-index: 2;
-      max-width: 900px;
+      max-width: 920px;
       margin: 40px auto;
       padding: 0 18px 56px;
     }
@@ -224,6 +224,15 @@
       display: block;
     }
 
+    code {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fecaca;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+    }
+
     .staff-head {
       display: flex;
       align-items: center;
@@ -302,6 +311,7 @@
     <nav id="topNav">
       <a class="nav-link" href="https://discord.gg/zu24nqqhpp" target="_blank" rel="noopener">Sunucumuz</a>
       <button class="nav-btn active" data-tab="owo">OwO</button>
+      <button class="nav-btn" data-tab="bot">Bot</button>
       <button class="nav-btn" data-tab="giveaway">Giveaway</button>
       <button class="nav-btn" data-tab="yetkililer">Yetkililer</button>
       <button class="nav-btn" data-tab="durum">Durum</button>
@@ -311,64 +321,127 @@
   </header>
 
   <main>
-    <!-- OWO (ASOS OWO QAZANC KANALLARI) -->
+    <!-- OWO -->
     <section id="owo" class="section active">
       <div class="card">
-        <div class="tag">OWO QAZANC KANALLARI • TOPLAM 50M OWO</div>
-        <h1>Servere Girib Asan OwO Qazan</h1>
+        <div class="tag">OWO KAZANÇ KANALLARI • TOPLAM 50M OWO</div>
+        <h1>Sunucuya Girip Kolay OwO Kazan</h1>
         <p>
-          Boş-boş oturmaq yerinə owoTurk-ə qoşul; istər aktivlik sal, istər çekilişlərə qatıl, istər dostlarını dəvət et.
-          Hər kutuya toxunaraq (<strong>click</strong>) qazanma yollarını açıq gör və şansını dəyərləndir.
+          Boş durmak yerine owoTurk'e katıl; ister aktiflik kas, ister çekilişlere gir, ister arkadaşlarını davet et.
+          Her kutuya tıklayarak (<strong>click</strong>) kazanma yollarını aç ve şansını kaçırma.
         </p>
 
         <div class="grid-2">
           <div class="tap-box" onclick="toggleTap(this)">
-            <div class="tap-badge">click • ozel oduller</div>
-            <h3>Ozel Oduller</h3>
-            <p>Günlük owo aktivliyinə əlavə və sabit qazanc imkanı.</p>
-            <div class="status-txt">Toxun və detalları aç ▶</div>
+            <div class="tap-badge">click • özel ödüller</div>
+            <h3>Özel Ödüller</h3>
+            <p>Günlük owo aktifliğine ek ve düzenli kazanç fırsatı.</p>
+            <div class="status-txt">Tıkla ve detayları aç ▶</div>
             <div class="tap-detail">
-              Gunluk owo oynayarak <strong>3 saat aktiflik salayana 700k owo</strong>.
-              Hər gün oynayan və söhbətdə/otaglarda aktiv qalan üzvlər əlavə bonuslarla qazancını daha da böyüdə bilir.
+              Günlük owo oynayarak <strong>3 saat aktiflik sağlayana 700k owo</strong>.
+              Her gün aktif kalan ve sunucu etkinliklerine katılan üyeler ekstra bonuslarla bakiyesini büyütebilir.
             </div>
           </div>
 
           <div class="tap-box" onclick="toggleTap(this)">
-            <div class="tap-badge">click • toplam 50m owo cekilis</div>
-            <h3>Buyuk Cekilis (Toplam 50M)</h3>
-            <p>Toplamda 50M owo hədiyyəli çekilişdə yerini tut.</p>
-            <div class="status-txt">Toxun və detalları aç ▶</div>
+            <div class="tap-badge">click • toplam 50m owo çekiliş</div>
+            <h3>Büyük Çekiliş (Toplam 50M)</h3>
+            <p>Toplamda 50M owo ödüllü çekilişte yerini al.</p>
+            <div class="status-txt">Tıkla ve detayları aç ▶</div>
             <div class="tap-detail">
-              Merhaba sunucumuzda <strong>toplamda 50M owo cekilis</strong> var.
-              Tək bir şansla böyük balansı qapmaq istəyirsənsə, indi serverə girib çəkiliş otağında qeydiyyatdan keç və şansını sına.
+              Merhaba sunucumuzda <strong>toplamda 50M owo çekiliş</strong> var.
+              Büyük bakiyeyi kapmak istiyorsan hemen sunucuya gir, çekiliş kanalında katılımını yap ve şansını dene.
             </div>
           </div>
 
           <div class="tap-box" onclick="toggleTap(this)">
-            <div class="tap-badge">click • owo hunt & battle</div>
-            <h3>OwO Av ve Savas</h3>
-            <p>Hər gün ov, savaş və canlı icma yarışları.</p>
-            <div class="status-txt">Toxun və detalları aç ▶</div>
+            <div class="tap-badge">click • owo av ve savaş</div>
+            <h3>OwO Av ve Savaş</h3>
+            <p>Her gün av, savaş ve topluluk içi owo kapışmaları.</p>
+            <div class="status-txt">Tıkla ve detayları aç ▶</div>
             <div class="tap-detail">
-              Sunucuda owo otaqlarında digər oyunçularla birlikdə ov et, döyüşlərə gir, təcrübə topla və qazandığın owo miqdarını addım-addım artır.
+              Sunucudaki owo kanallarında diğer üyelerle birlikte avlan, savaşlara katıl, seviye kas ve kazandığın owo miktarını artır.
             </div>
           </div>
 
           <div class="tap-box" onclick="toggleTap(this)">
-            <div class="tap-badge">click • davet qazanci</div>
-            <h3>Davet Etkinliyi</h3>
-            <p>Dostlarını gətir, 10 invite-a qədər pilləli ödül al.</p>
-            <div class="status-txt">Toxun və detalları aç ▶</div>
+            <div class="tap-badge">click • davet kazancı</div>
+            <h3>Davet Etkinliği</h3>
+            <p>Arkadaşlarını getir, 10 invite'a kadar kademeli ödül al.</p>
+            <div class="status-txt">Tıkla ve detayları aç ▶</div>
             <div class="tap-detail">
-              1 invite = <strong>200k owo</strong>; hər yeni dəvətlə qazancın artır və <strong>10 invite-a qədər</strong> yüksəlir.
-              Ətrafındakı dostlarını çağır, həm serveri böyüt, həm də asan owo topla.
+              1 invite = <strong>200k owo</strong>; her yeni davetle kazancın artar ve <strong>10 invite'a kadar</strong> yükselir.
+              Arkadaşlarını davet et, hem sunucuyu büyüt hem de kolay owo topla.
             </div>
           </div>
         </div>
 
         <div style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
-          <a class="action-btn" href="https://discord.gg/zu24nqqhpp" target="_blank" rel="noopener">Sunucumuz • İndi Gir və Qazan</a>
+          <a class="action-btn" href="https://discord.gg/zu24nqqhpp" target="_blank" rel="noopener">Sunucumuz • Hemen Gir ve Kazan</a>
           <button class="action-btn" onclick="openTab('giveaway')">Giveaway (Toplam 50M OwO)</button>
+          <button class="nav-btn" onclick="openTab('bot')">Bot Komutları & Bilgi</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOT -->
+    <section id="bot" class="section">
+      <div class="card">
+        <div class="tag">OWOTURK BOT • ÖZEL YAZILIM</div>
+        <h1>owoTurk Özel Bot Merkezi</h1>
+        <p>
+          Sunucuya özel geliştirilen bot altyapısı; ekonomi oyunları, av/savaş mekanikleri, otomatik küfür moderasyonu ve ses kanalı desteğiyle çalışır.
+          Kutulara basarak (<strong>click</strong>) botun kim tarafından oluşturulduğunu ve komut/sistem detaylarını inceleyebilirsin.
+        </p>
+
+        <div class="grid-2">
+          <div class="tap-box open" onclick="toggleTap(this)">
+            <div class="tap-badge">click • yapımcı & altyapı</div>
+            <h3>Kim Oluşturdu & Altyapı</h3>
+            <p>owoTurk ekibi için özel geliştirilen Node.js / discord.js botu.</p>
+            <div class="status-txt">click (aç/kapa)</div>
+            <div class="tap-detail">
+              Bot, <strong>owoTurk</strong> sunucusu için özel olarak geliştirilmiştir (<strong>Node.js</strong> ve <strong>discord.js</strong> tabanlı).
+              Ön eki (prefix) <code>t</code> olarak ayarlanmıştır; sunucu içi ekonomi, eğlence ve düzen sistemlerini tek çatı altında toplar.
+            </div>
+          </div>
+
+          <div class="tap-box" onclick="toggleTap(this)">
+            <div class="tap-badge">click • ekonomi & mini-oyunlar</div>
+            <h3>Ekonomi & Mini-Oyun Komutları</h3>
+            <p>Bakiye kasma, şans oyunları ve günlük ödül komutları.</p>
+            <div class="status-txt">Tıkla ve komutları gör ▶</div>
+            <div class="tap-detail">
+              Temel komut mantığı <code>t</code> ön ekiyle çalışır:
+              <code>t bakiye / cüzdan</code>, <code>t günlük</code>, <code>t yazıtura</code>, <code>t maden</code>, <code>t yüksekdüşük</code> ve <code>t blackjack</code> gibi mini-oyunlarla owo/ekonomi heyecanı sunar.
+            </div>
+          </div>
+
+          <div class="tap-box" onclick="toggleTap(this)">
+            <div class="tap-badge">click • av & savaş sistemi</div>
+            <h3>Av, Savaş ve Etkinlik Komutları</h3>
+            <p>Avlanma, düello/savaş ve aktiflik ödül akışı.</p>
+            <div class="status-txt">Tıkla ve detayları gör ▶</div>
+            <div class="tap-detail">
+              <code>t av</code> ve <code>t savaş</code> tarzı komutlarla üyeler avlanabilir, eşya/puan toplayabilir ve sunucu etkinliklerinde yarışabilir.
+              Ayrıca günlük 3 saat owo aktifliği ödülleri (<strong>700k owo</strong>) ve çekiliş süreçleri buradaki sistemle desteklenir.
+            </div>
+          </div>
+
+          <div class="tap-box" onclick="toggleTap(this)">
+            <div class="tap-badge">click • moderasyon & ses desteği</div>
+            <h3>Moderasyon ve Ses Kanalı Desteği</h3>
+            <p>Otomatik küfür filtresi, sohbet düzeni ve sesli oda uyumu.</p>
+            <div class="status-txt">Tıkla ve detayları gör ▶</div>
+            <div class="tap-detail">
+              Bot, sunucuda <strong>otomatik küfür moderasyonu</strong> yaparak sohbeti temiz tutar, yetkili ekibine yardımcı olur ve <strong>ses kanalı desteği</strong> ile sesli odalardaki etkileşimi güçlendirir.
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
+          <a class="action-btn" href="https://discord.gg/zu24nqqhpp" target="_blank" rel="noopener">Botu Sunucuda Dene</a>
+          <button class="nav-btn" onclick="openTab('owo')">OwO Kanallarına Dön</button>
         </div>
       </div>
     </section>
@@ -379,24 +452,24 @@
         <div class="tag">GIVEAWAY • TOPLAM 50M OWO</div>
         <h1>owoTurk Giveaway Merkezi</h1>
         <p>
-          Serverdə <strong>toplamda 50M owo</strong> dəyərində çəkiliş aktivdir. Aşağıdakı <strong>click</strong> kutusuna
-          toxunaraq elanın tam mətnini aç və serverə keçib çəkilişə qatıl.
+          Sunucuda <strong>toplamda 50M owo</strong> değerinde çekiliş aktif. Aşağıdaki <strong>click</strong> kutusuna
+          tıklayarak duyurunun tam halini aç ve sunucuya geçip çekilişe katıl.
         </p>
 
         <div class="tap-box open" onclick="toggleTap(this)">
-          <div class="tap-badge">click • toplam 50m owo cekilis</div>
-          <h3>Toplamda 50M OwO Cekilisi</h3>
-          <p>Oxu, serverə daxil ol və çəkiliş şansını qaçırma.</p>
-          <div class="status-txt">click (aç/bağla)</div>
+          <div class="tap-badge">click • toplam 50m owo çekiliş</div>
+          <h3>Toplamda 50M OwO Çekilişi</h3>
+          <p>Oku, sunucuya gir ve çekiliş fırsatını kaçırma.</p>
+          <div class="status-txt">click (aç/kapa)</div>
           <div class="tap-detail">
-            <strong>Merhaba sunucumuzda toplamda 50M owo cekilis var.</strong>
-            Əgər sən də owo yığmaq, balansı sürətli qaldırmaq və aktiv icmaya qoşulmaq istəyirsənsə,
-            linkə basıb dərhal sunucuya gir, çəkiliş kanalında iştirakını təsdiqlə və qaliblər arasında olmaq şansı qazan.
+            <strong>Merhaba sunucumuzda toplamda 50M owo çekiliş var.</strong>
+            Sen de owo kasmak, bakiyeni hızlı yükseltmek ve aktif topluluğa katılmak istiyorsan
+            butona basıp hemen sunucuya gir, çekiliş kanalında yerini al ve kazananlar arasında olma şansı yakala.
           </div>
         </div>
 
         <div style="margin-top: 18px;">
-          <a class="action-btn" href="https://discord.gg/zu24nqqhpp" target="_blank" rel="noopener">50M Çəkilişə Qatılmaq Üçün Serverə Gir</a>
+          <a class="action-btn" href="https://discord.gg/zu24nqqhpp" target="_blank" rel="noopener">50M Çekilişe Katılmak İçin Sunucuya Gir</a>
         </div>
       </div>
     </section>
@@ -404,9 +477,9 @@
     <!-- YETKILILER -->
     <section id="yetkililer" class="section">
       <div class="card">
-        <div class="tag">YETKILILER</div>
+        <div class="tag">YETKİLİLER</div>
         <h1>Sunucu Kadrosu</h1>
-        <p>Sunucu düzeni, çekilişlər və owo etkinlikləri ilə maraqlanan heyət.</p>
+        <p>Sunucu düzeni, çekilişler ve owo etkinlikleriyle ilgilenen yönetim ekibi.</p>
         <div class="grid-3">
           <div class="box">
             <div class="staff-head">
@@ -416,7 +489,7 @@
                 <div class="role-sub">Owner • zven6666</div>
               </div>
             </div>
-            <p>Sunucu sahibi və ana idarəetmə.</p>
+            <p>Sunucu sahibi ve ana yönetim.</p>
             <span>Owner</span>
           </div>
 
@@ -428,7 +501,7 @@
                 <div class="role-sub">Founder • pisali</div>
               </div>
             </div>
-            <p>Qurucu və sistem inkişafı.</p>
+            <p>Kurucu ve sistem geliştirme.</p>
             <span>Founder</span>
           </div>
 
@@ -440,7 +513,7 @@
                 <div class="role-sub">Yetkili • selcuk01717</div>
               </div>
             </div>
-            <p>Sunucu nəzarəti və moderasiya.</p>
+            <p>Sunucu denetimi ve moderasyon.</p>
             <span>Yetkili</span>
           </div>
         </div>
@@ -452,27 +525,27 @@
       <div class="card">
         <div class="tag">DURUM</div>
         <h1>Sunucu Durumu</h1>
-        <p>Kutulara toxunaraq aktual vəziyyət və ödül detallarına baxa bilərsən.</p>
+        <p>Kutulara tıklayarak güncel durum ve ödül detaylarına göz atabilirsin.</p>
         <div class="grid-2">
           <div class="tap-box" onclick="toggleTap(this)">
             <div class="tap-badge">click • durum</div>
-            <h3>Durmadan Gelisiyoruz</h3>
-            <p>Sunucu hər gün böyüyür, owo imkanları artır.</p>
-            <div class="status-txt">● Durmadan Gelisiyoruz</div>
+            <h3>Durmadan Gelişiyoruz</h3>
+            <p>Sunucu her gün büyüyor, owo ve bot sistemleri yenileniyor.</p>
+            <div class="status-txt">● Durmadan Gelişiyoruz</div>
             <div class="tap-detail">
-              Durmadan gelisiyoruz — yeni owo etkinlikləri, toplamda 50M owo çəkiliş kampaniyaları, dəvət ödülləri və
-              canlı icma otaqları ilə server dayanmadan inkişaf edir. İndi qoşulub ilk günlərdən yerini tuta bilərsən.
+              Durmadan gelişiyoruz — yeni owo etkinlikleri, toplamda 50M owo çekiliş kampanyaları, davet ödülleri,
+              özel bot güncellemeleri ve aktif sohbet/ses kanallarıyla sunucu sürekli gelişiyor.
             </div>
           </div>
 
           <div class="tap-box" onclick="toggleTap(this)">
             <div class="tap-badge">click • aktiflik</div>
-            <h3>3 Saat Aktivlik Odulu</h3>
-            <p>Günlük owo aktivliyinə xüsusi ödəniş.</p>
+            <h3>3 Saat Aktiflik Ödülü</h3>
+            <p>Günlük owo aktifliğine özel ödül.</p>
             <div class="status-txt">700k owo</div>
             <div class="tap-detail">
-              Gunluk owo oynayarak <strong>3 saat aktiflik salayana 700k owo</strong> verilir.
-              Həm əylən, həm vaxt keçir, həm də sonda sabit owo qazan.
+              Günlük owo oynayarak <strong>3 saat aktiflik sağlayana 700k owo</strong> verilir.
+              Hem eğlen, hem vakit geçir, hem de düzenli owo kazan.
             </div>
           </div>
         </div>
@@ -482,11 +555,11 @@
     <!-- DAVET -->
     <section id="davet" class="section">
       <div class="card">
-        <div class="tag">DAVET ETKINLIYI</div>
-        <h1>Davet Et, 10 Invite-a Qeder Qazan</h1>
+        <div class="tag">DAVET ETKİNLİĞİ</div>
+        <h1>Davet Et, 10 Invite'a Kadar Kazan</h1>
         <p>
-          1 invite = <strong>200k owo</strong>. Dostlarını sunucuya çağır, <strong>10 invite-a qədər</strong> hər dəvətlə
-          qazancını artır və əlavə owo balansı topla.
+          1 invite = <strong>200k owo</strong>. Arkadaşlarını sunucuya çağır, <strong>10 invite'a kadar</strong> her davetle
+          kazancını artır ve ekstra owo bakiyesi topla.
         </p>
 
         <div class="invite-list">
@@ -503,7 +576,7 @@
         </div>
 
         <div style="margin-top: 18px;">
-          <a class="action-btn" href="https://discord.gg/zu24nqqhpp" target="_blank" rel="noopener">Devet Linki: discord.gg/zu24nqqhpp</a>
+          <a class="action-btn" href="https://discord.gg/zu24nqqhpp" target="_blank" rel="noopener">Davet Linki: discord.gg/zu24nqqhpp</a>
         </div>
       </div>
     </section>
@@ -511,29 +584,29 @@
     <!-- ETKINLIK -->
     <section id="etkinlik" class="section">
       <div class="card">
-        <div class="tag">ETKINLIKLER</div>
+        <div class="tag">ETKİNLİKLER</div>
         <h1>OwO ve Topluluk Etkinlikleri</h1>
-        <p>Hər kutuya basaraq etkinlik şərtlərini gör və serverdə iştirak et.</p>
+        <p>Her kutuya basarak etkinlik şartlarını gör ve sunucuda katıl.</p>
         <div class="grid-2">
           <div class="tap-box" onclick="toggleTap(this)">
             <div class="tap-badge">click • etkinlik</div>
-            <h3>Gunluk 3 Saat Owo Marafonu</h3>
-            <p>Günlük owo aktivliyi üçün hazır ödül.</p>
+            <h3>Günlük 3 Saat OwO Maratonu</h3>
+            <p>Günlük owo aktifliği için hazır ödül.</p>
             <div class="status-txt">700k owo</div>
             <div class="tap-detail">
-              Gunluk owo oynayarak <strong>3 saat aktiflik salayana 700k owo</strong>.
-              Aktivliyini tamamla, ödülünü al və qazancını böyüt.
+              Günlük owo oynayarak <strong>3 saat aktiflik sağlayana 700k owo</strong>.
+              Aktifliğini tamamla, ödülünü al ve bakiyeni büyüt.
             </div>
           </div>
 
           <div class="tap-box" onclick="toggleTap(this)">
-            <div class="tap-badge">click • toplam 50m cekilis</div>
-            <h3>Toplamda 50M OwO Cekilisi</h3>
-            <p>Serverə girib qatıla biləcəyin böyük çəkiliş.</p>
+            <div class="tap-badge">click • toplam 50m çekiliş</div>
+            <h3>Toplamda 50M OwO Çekilişi</h3>
+            <p>Sunucuya girip katılabileceğin büyük çekiliş.</p>
             <div class="status-txt">Toplam 50M OwO</div>
             <div class="tap-detail">
-              Merhaba sunucumuzda <strong>toplamda 50M owo cekilis</strong> var.
-              Serverə girib owo qazanmaq şansını qaçırma — dostlarınla birlikdə qatıl və şansını artır.
+              Merhaba sunucumuzda <strong>toplamda 50M owo çekiliş</strong> var.
+              Sunucuya girip owo kazanma şansını kaçırma — arkadaşlarınla birlikte katıl ve şansını artır.
             </div>
           </div>
         </div>
