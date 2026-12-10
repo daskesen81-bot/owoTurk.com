@@ -8,10 +8,10 @@
     :root {
       --red: #ef4444;
       --red-dark: #b91c1c;
-      --red-glow: rgba(239, 68, 68, 0.35);
-      --bg: #090a0f;
-      --panel: rgba(17, 19, 27, 0.9);
-      --border: rgba(239, 68, 68, 0.25);
+      --red-glow: rgba(239, 68, 68, 0.38);
+      --bg: #08090e;
+      --panel: rgba(16, 18, 26, 0.9);
+      --border: rgba(239, 68, 68, 0.28);
       --text: #f9fafb;
       --muted: #9ca3af;
     }
@@ -27,107 +27,270 @@
       position: relative;
     }
 
-    .bg-grid {
+    /* Klassik hərəkətli arxa plan */
+    .classic-bg {
       position: fixed;
       inset: 0;
       z-index: 0;
-      background-color: var(--bg);
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 22%, rgba(239, 68, 68, 0.22), transparent 42%),
+        radial-gradient(circle at 82% 76%, rgba(185, 28, 28, 0.22), transparent 45%),
+        var(--bg);
+    }
+
+    .classic-grid {
+      position: absolute;
+      inset: -120px;
       background-image:
-        radial-gradient(circle at 20% 25%, rgba(239, 68, 68, 0.22), transparent 42%),
-        radial-gradient(circle at 80% 70%, rgba(185, 28, 28, 0.20), transparent 45%),
-        radial-gradient(rgba(239, 68, 68, 0.14) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 26px 26px;
-      animation: bgPulse 7s ease-in-out infinite alternate;
+        linear-gradient(to right, rgba(239, 68, 68, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(239, 68, 68, 0.08) 1px, transparent 1px);
+      background-size: 44px 44px;
+      animation: gridDrift 18s linear infinite;
     }
 
-    .bg-orb {
-      position: fixed;
-      width: 420px;
-      height: 420px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(239, 68, 68, 0.24), transparent 70%);
-      filter: blur(28px);
-      top: -120px;
+    .classic-beam {
+      position: absolute;
+      left: -30%;
+      width: 160%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(239, 68, 68, 0.55), transparent);
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.45);
+      animation: beamSweep 8s ease-in-out infinite;
+    }
+
+    .classic-beam.beam-2 {
+      top: 68%;
+      animation-delay: -4s;
+      animation-duration: 10s;
+      opacity: 0.65;
+    }
+
+    .classic-pulse-ring {
+      position: absolute;
+      top: 50%;
       left: 50%;
-      transform: translateX(-50%);
-      z-index: 0;
-      pointer-events: none;
-      animation: floatOrb 6s ease-in-out infinite;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      border: 1px solid rgba(239, 68, 68, 0.22);
+      transform: translate(-50%, -50%);
+      animation: ringExpand 5s ease-out infinite;
     }
 
-    @keyframes bgPulse {
-      0% { filter: hue-rotate(0deg) brightness(0.95); }
-      100% { filter: hue-rotate(-8deg) brightness(1.12); }
+    @keyframes gridDrift {
+      0% { transform: translate(0, 0); }
+      100% { transform: translate(44px, 44px); }
     }
 
-    @keyframes floatOrb {
-      0%, 100% { transform: translate(-50%, 0px) scale(1); }
-      50% { transform: translate(-50%, 28px) scale(1.08); }
+    @keyframes beamSweep {
+      0% { top: 12%; transform: translateX(-10%); }
+      50% { top: 52%; transform: translateX(10%); }
+      100% { top: 88%; transform: translateX(-10%); }
     }
 
+    @keyframes ringExpand {
+      0% { width: 180px; height: 180px; opacity: 0.55; }
+      100% { width: 780px; height: 780px; opacity: 0; }
+    }
+
+    /* Üst bar */
     header {
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
       backdrop-filter: blur(12px);
-      background: rgba(10, 12, 18, 0.85);
+      background: rgba(9, 11, 17, 0.84);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      padding: 12px 18px;
+      padding: 12px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
+      gap: 12px;
     }
 
     .brand {
-      font-weight: 800;
-      font-size: 18px;
-      letter-spacing: 0.4px;
+      font-weight: 900;
+      font-size: 19px;
+      letter-spacing: 0.5px;
       color: #fff;
     }
 
     .brand span { color: var(--red); }
 
-    nav {
+    .header-right {
       display: flex;
       align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      gap: 10px;
     }
 
-    .nav-btn, .nav-link {
+    .quick-server-btn {
       text-decoration: none;
-      background: rgba(255, 255, 255, 0.04);
-      color: #e5e7eb;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 8px 13px;
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      color: #fff;
+      padding: 8px 14px;
       border-radius: 9px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
+      box-shadow: 0 0 16px var(--red-glow);
+      transition: 0.16s ease;
+    }
+
+    .quick-server-btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+
+    /* Sağ divardan çıxan qalın çubuq + üst-üstə düzülən menyu */
+    .wall-dock {
+      position: fixed;
+      top: 50%;
+      right: 0;
+      transform: translateY(-50%);
+      z-index: 40;
+      display: flex;
+      align-items: center;
+    }
+
+    .thick-bar {
+      width: 18px;
+      height: 156px;
+      border-radius: 12px 0 0 12px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-right: none;
+      background: linear-gradient(180deg, #f87171, var(--red) 45%, var(--red-dark));
+      box-shadow: -6px 0 26px rgba(239, 68, 68, 0.55), inset 2px 0 6px rgba(255, 255, 255, 0.35);
       cursor: pointer;
-      transition: 0.18s ease;
+      position: relative;
+      transition: width 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    .nav-btn:hover, .nav-link:hover {
-      border-color: var(--red);
+    .thick-bar:hover {
+      width: 24px;
+      box-shadow: -8px 0 32px rgba(239, 68, 68, 0.8);
+    }
+
+    .thick-bar-label {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 2px;
       color: #fff;
-      box-shadow: 0 0 14px rgba(239, 68, 68, 0.25);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+      pointer-events: none;
+      user-select: none;
     }
 
-    .nav-btn.active {
+    .wall-drawer {
+      position: fixed;
+      top: 50%;
+      right: 18px;
+      transform: translate(135%, -50%);
+      width: 228px;
+      background: rgba(12, 14, 21, 0.95);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(239, 68, 68, 0.42);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: -14px 18px 46px rgba(0, 0, 0, 0.75), 0 0 28px rgba(239, 68, 68, 0.22);
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 39;
+    }
+
+    body.drawer-open .wall-drawer {
+      transform: translate(0, -50%);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-title {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #fca5a5;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(239, 68, 68, 0.25);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .drawer-close {
+      background: none;
+      border: none;
+      color: #fca5a5;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .stacked-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .stack-item, .stack-link {
+      text-decoration: none;
+      width: 100%;
+      text-align: left;
+      background: rgba(255, 255, 255, 0.04);
+      color: #f3f4f6;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateX(34px) scale(0.96);
+      transition:
+        opacity 0.26s ease,
+        transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+        background 0.16s ease,
+        border-color 0.16s ease;
+    }
+
+    body.drawer-open .stack-item,
+    body.drawer-open .stack-link {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+    }
+
+    /* Üst-üstə pilləli açılma gecikməsi */
+    body.drawer-open .stacked-menu > *:nth-child(1) { transition-delay: 0.04s; }
+    body.drawer-open .stacked-menu > *:nth-child(2) { transition-delay: 0.08s; }
+    body.drawer-open .stacked-menu > *:nth-child(3) { transition-delay: 0.12s; }
+    body.drawer-open .stacked-menu > *:nth-child(4) { transition-delay: 0.16s; }
+    body.drawer-open .stacked-menu > *:nth-child(5) { transition-delay: 0.20s; }
+    body.drawer-open .stacked-menu > *:nth-child(6) { transition-delay: 0.24s; }
+    body.drawer-open .stacked-menu > *:nth-child(7) { transition-delay: 0.28s; }
+    body.drawer-open .stacked-menu > *:nth-child(8) { transition-delay: 0.32s; }
+
+    .stack-item:hover, .stack-link:hover {
+      border-color: var(--red);
+      background: rgba(239, 68, 68, 0.16);
+      color: #fff;
+    }
+
+    .stack-item.active {
       background: linear-gradient(135deg, var(--red), var(--red-dark));
       border-color: var(--red);
       color: #fff;
-      box-shadow: 0 0 18px var(--red-glow);
+      box-shadow: 0 0 16px var(--red-glow);
     }
 
     main {
       position: relative;
       z-index: 2;
-      max-width: 920px;
+      max-width: 900px;
       margin: 40px auto;
-      padding: 0 18px 56px;
+      padding: 0 42px 60px 18px;
     }
 
     .card {
@@ -135,12 +298,12 @@
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 28px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 30px rgba(239, 68, 68, 0.12);
-      animation: fadeIn 0.25s ease;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), 0 0 32px rgba(239, 68, 68, 0.14);
+      animation: fadeIn 0.28s ease;
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
+      from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -220,9 +383,7 @@
       line-height: 1.6;
     }
 
-    .tap-box.open .tap-detail {
-      display: block;
-    }
+    .tap-box.open .tap-detail { display: block; }
 
     code {
       background: rgba(239, 68, 68, 0.16);
@@ -303,22 +464,46 @@
   </style>
 </head>
 <body>
-  <div class="bg-grid"></div>
-  <div class="bg-orb"></div>
+  <!-- Klassik hərəkətli arxa plan -->
+  <div class="classic-bg">
+    <div class="classic-grid"></div>
+    <div class="classic-beam"></div>
+    <div class="classic-beam beam-2"></div>
+    <div class="classic-pulse-ring"></div>
+  </div>
 
+  <!-- Üst sətr -->
   <header>
     <div class="brand">owo<span>Turk</span></div>
-    <nav id="topNav">
-      <a class="nav-link" href="https://discord.gg/zu24nqqhpp" target="_blank" rel="noopener">Sunucumuz</a>
-      <button class="nav-btn active" data-tab="owo">OwO</button>
-      <button class="nav-btn" data-tab="bot">Bot</button>
-      <button class="nav-btn" data-tab="giveaway">Giveaway</button>
-      <button class="nav-btn" data-tab="yetkililer">Yetkililer</button>
-      <button class="nav-btn" data-tab="durum">Durum</button>
-      <button class="nav-btn" data-tab="davet">Davet</button>
-      <button class="nav-btn" data-tab="etkinlik">Etkinlik</button>
-    </nav>
+    <div class="header-right">
+      <button class="action-btn" style="padding: 8px 14px; font-size: 13px;" onclick="toggleDrawer()">Sağ Çubuğu Aç / Bağla</button>
+      <a class="quick-server-btn" href="https://discord.gg/zu24nqqhpp" target="_blank" rel="noopener">Sunucumuz</a>
+    </div>
   </header>
+
+  <!-- Sağ divardan çıxan qalın çubuq və üst-üstə düzülən menyu -->
+  <div class="wall-dock">
+    <button class="thick-bar" id="wallHandle" title="Menyunu aç/bağla" onclick="toggleDrawer()">
+      <span class="thick-bar-label">MENÜ</span>
+    </button>
+  </div>
+
+  <aside class="wall-drawer" id="wallDrawer">
+    <div class="drawer-title">
+      <span>owoTurk Menü</span>
+      <button class="drawer-close" onclick="closeDrawer()">✕</button>
+    </div>
+    <div class="stacked-menu">
+      <a class="stack-link" href="https://discord.gg/zu24nqqhpp" target="_blank" rel="noopener">↗ Sunucumuz</a>
+      <button class="stack-item active" data-tab="owo">OwO</button>
+      <button class="stack-item" data-tab="bot">Bot</button>
+      <button class="stack-item" data-tab="giveaway">Giveaway</button>
+      <button class="stack-item" data-tab="yetkililer">Yetkililer</button>
+      <button class="stack-item" data-tab="durum">Durum</button>
+      <button class="stack-item" data-tab="davet">Davet</button>
+      <button class="stack-item" data-tab="etkinlik">Etkinlik</button>
+    </div>
+  </aside>
 
   <main>
     <!-- OWO -->
@@ -327,8 +512,8 @@
         <div class="tag">OWO KAZANÇ KANALLARI • TOPLAM 50M OWO</div>
         <h1>Sunucuya Girip Kolay OwO Kazan</h1>
         <p>
-          Boş durmak yerine owoTurk'e katıl; ister aktiflik kas, ister çekilişlere gir, ister arkadaşlarını davet et.
-          Her kutuya tıklayarak (<strong>click</strong>) kazanma yollarını aç ve şansını kaçırma.
+          Sağdakı qalın çubuğa basaraq divarın içindən çıxan menyudan istədiyin bölməyə keçə bilərsən.
+          Hər kutuya tıklayarak (<strong>click</strong>) kazanma yollarını aç və şansını kaçırma.
         </p>
 
         <div class="grid-2">
@@ -379,7 +564,7 @@
         <div style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
           <a class="action-btn" href="https://discord.gg/zu24nqqhpp" target="_blank" rel="noopener">Sunucumuz • Hemen Gir ve Kazan</a>
           <button class="action-btn" onclick="openTab('giveaway')">Giveaway (Toplam 50M OwO)</button>
-          <button class="nav-btn" onclick="openTab('bot')">Bot Komutları & Bilgi</button>
+          <button class="action-btn" onclick="openTab('bot')">Bot Komutları & Bilgi</button>
         </div>
       </div>
     </section>
@@ -391,7 +576,6 @@
         <h1>owoTurk Özel Bot Merkezi</h1>
         <p>
           Sunucuya özel geliştirilen bot altyapısı; ekonomi oyunları, av/savaş mekanikleri, otomatik küfür moderasyonu ve ses kanalı desteğiyle çalışır.
-          Kutulara basarak (<strong>click</strong>) botun kim tarafından oluşturulduğunu ve komut/sistem detaylarını inceleyebilirsin.
         </p>
 
         <div class="grid-2">
@@ -424,7 +608,7 @@
             <div class="status-txt">Tıkla ve detayları gör ▶</div>
             <div class="tap-detail">
               <code>t av</code> ve <code>t savaş</code> tarzı komutlarla üyeler avlanabilir, eşya/puan toplayabilir ve sunucu etkinliklerinde yarışabilir.
-              Ayrıca günlük 3 saat owo aktifliği ödülleri (<strong>700k owo</strong>) ve çekiliş süreçleri buradaki sistemle desteklenir.
+              Günlük 3 saat owo aktifliği ödülleri (<strong>700k owo</strong>) ve çekiliş süreçleri buradaki sistemle desteklenir.
             </div>
           </div>
 
@@ -441,7 +625,7 @@
 
         <div style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
           <a class="action-btn" href="https://discord.gg/zu24nqqhpp" target="_blank" rel="noopener">Botu Sunucuda Dene</a>
-          <button class="nav-btn" onclick="openTab('owo')">OwO Kanallarına Dön</button>
+          <button class="action-btn" onclick="openTab('owo')">OwO Kanallarına Dön</button>
         </div>
       </div>
     </section>
@@ -615,12 +799,21 @@
   </main>
 
   <script>
-    const buttons = document.querySelectorAll('.nav-btn');
+    const buttons = document.querySelectorAll('.stack-item');
     const sections = document.querySelectorAll('.section');
+
+    function toggleDrawer() {
+      document.body.classList.toggle('drawer-open');
+    }
+
+    function closeDrawer() {
+      document.body.classList.remove('drawer-open');
+    }
 
     function openTab(tabId) {
       buttons.forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tabId));
       sections.forEach(sec => sec.classList.toggle('active', sec.id === tabId));
+      closeDrawer();
     }
 
     buttons.forEach(btn => {
