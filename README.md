@@ -1,1 +1,0 @@
-# owoTurk.com
