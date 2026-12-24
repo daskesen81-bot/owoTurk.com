@@ -1,5 +1,5 @@
 local REPO = "https://raw.githubusercontent.com/thealicik/owoturk.com/main/"
-local LINK = "https://link-hub.net/11242160/3s90FDSiPeWF"
+local LINK = "https://direct-link.net/11242160/wNdvR8VCRNTX"
 
 -- loader.lua  (istifadəçinin yapışdırdığı skript)
 -- DƏYİŞ: USER hissəsini öz GitHub adınla əvəz et
